@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>김미래 포트폴리오 - 소개</title>
+    <!-- 공통 디자인 파일 style.css와 연결 -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- 배경 효과: 메인 페이지와 동일한 마우스 반응형 오브젝트 -->
+    <div class="interactive-bg" id="interactiveBg"></div>
+
+    <!-- 4. 네비게이션 바: 'About' 메뉴 활성화 -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">Mirae.AI</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html" class="active">About</a></li>
+                <li><a href="works.html">Works</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- 소개 페이지 메인 콘텐츠 영역 -->
+    <main class="about-container">
+        <div class="about-wrapper">
+            
+            <!-- 왼쪽 영역: 1&2. 스킬 게이지 바 및 인터랙티브 버튼 -->
+            <section class="skills-section">
+                <h2 class="section-title">Core Skills</h2>
+                <p class="section-desc">데이터와 AI를 활용하여 업무 생산성을 극대화합니다.</p>
+                
+                <div class="skills-container">
+                    <!-- 스킬 1: AI 활용 능력 -->
+                    <div class="skill-item">
+                        <div class="skill-info">
+                            <span class="skill-name">AI 활용 능력 (Gemini/ChatGPT/Copilot)</span>
+                            <span class="skill-percentage">95%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" data-target="95%"></div>
+                        </div>
+                    </div>
+
+                    <!-- 스킬 2: Office 자동화 -->
+                    <div class="skill-item">
+                        <div class="skill-info">
+                            <span class="skill-name">Office 자동화 (엑셀/PPT)</span>
+                            <span class="skill-percentage">90%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" data-target="90%"></div>
+                        </div>
+                    </div>
+
+                    <!-- 스킬 3: 데이터 분석 -->
+                    <div class="skill-item">
+                        <div class="skill-info">
+                            <span class="skill-name">데이터 분석 (Python/Tableau)</span>
+                            <span class="skill-percentage">80%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" data-target="80%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. 인터랙티브 효과 촉발 버튼 -->
+                <button class="action-btn" id="checkSkillBtn">내 역량 확인하기</button>
+            </section>
+
+            <!-- 오른쪽 영역: 3. 경력 로드맵 (타임라인) -->
+            <section class="roadmap-section">
+                <h2 class="section-title">Roadmap</h2>
+                
+                <div class="timeline">
+                    <!-- 타임라인 아이템 1 -->
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-date">2025.03 ~ 2026.02</div>
+                        <div class="timeline-content">
+                            <h3>OO 기업 AI 도입 인턴</h3>
+                            <p>워크플로우 자동화 및 부서 내 생성형 AI 가이드라인 수립 기여</p>
+                        </div>
+                    </div>
+
+                    <!-- 타임라인 아이템 2 -->
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-date">2024.08</div>
+                        <div class="timeline-content">
+                            <h3>제1회 AX(AI 전환) 공모전</h3>
+                            <p>생성형 AI 결합 마케팅 시나리오 제안 - <strong>최우수상 수상</strong></p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- 인터랙티브 효과 자바스크립트 -->
+    <script>
+        // 1. 배경 효과: 마우스 무브먼트 트래킹
+        const bgBlob = document.getElementById('interactiveBg');
+        window.addEventListener('mousemove', (e) => {
+            bgBlob.style.left = `${e.clientX}px`;
+            bgBlob.style.top = `${e.clientY}px`;
+        });
+
+        // 2. 인터랙티브 효과: 버튼 클릭 시 스킬 바 차오르기 애니메이션
+        const skillBtn = document.getElementById('checkSkillBtn');
+        const progressFills = document.querySelectorAll('.progress-fill');
+
+        skillBtn.addEventListener('click', () => {
+            progressFills.forEach(fill => {
+                // data-target 속성에 저장된 수치를 읽어와 width 변경
+                const targetWidth = fill.getAttribute('data-target');
+                fill.style.width = targetWidth;
+            });
+            
+            // 시각적 피드백을 위해 버튼 텍스트 변경 및 비활성화 처리 (선택)
+            skillBtn.textContent = "역량 로드 완료";
+            skillBtn.style.opacity = "0.7";
+            skillBtn.style.cursor = "default";
+        });
+    </script>
+</body>
+</html>

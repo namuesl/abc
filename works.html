@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>김미래 포트폴리오 - 프로젝트</title>
+    <!-- 공통 디자인 파일 style.css와 연결 -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- 배경 효과: 모든 페이지 공통 마우스 반응형 오브젝트 -->
+    <div class="interactive-bg" id="interactiveBg"></div>
+
+    <!-- 4. 네비게이션 바: 'Works' 메뉴 활성화 및 상호 링크 연결 -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">Mirae.AI</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="works.html" class="active">Works</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- 프로젝트 페이지 메인 콘텐츠 영역 -->
+    <main class="works-container">
+        <div class="works-wrapper">
+            
+            <!-- 섹션 헤더 -->
+            <div class="works-header">
+                <h2 class="section-title">Featured Works</h2>
+                <p class="section-desc">AI 기술과 데이터 분석을 결합하여 도출해낸 실질적인 비즈니스 성과입니다.</p>
+            </div>
+
+            <!-- 1. 프로젝트 카드 리스트 (가로 배치 레이아웃) -->
+            <div class="project-grid">
+                
+                <!-- 카드 1: 마케팅 프로젝트 -->
+                <div class="project-card">
+                    <div class="card-tag">Marketing</div>
+                    <h3 class="card-title">[마케팅] AI를 활용한 개인화 타겟 광고 캠페인</h3>
+                    <p class="card-desc">소비자 행동 데이터를 분석하여 생성형 AI 기반의 맞춤형 카피라이팅과 광고 소재를 자동으로 매칭하는 캠페인을 집행했습니다.</p>
+                    <!-- 핵심 성과 강조 -->
+                    <div class="card-result">
+                        <span class="result-label">성과</span>
+                        <span class="result-value">클릭률(CTR) 20% 상승</span>
+                    </div>
+                    <!-- 3. 외부 가상 링크 버튼 -->
+                    <a href="https://example.com/project-marketing" target="_blank" class="card-btn">자세히 보기</a>
+                </div>
+
+                <!-- 카드 2: 자동화 프로젝트 -->
+                <div class="project-card">
+                    <div class="card-tag">Automation</div>
+                    <h3 class="card-title">[자동화] 파이썬 기반 보고서 자동 생성 봇 개발</h3>
+                    <p class="card-desc">매일 반복되는 원시 데이터 수집 및 정제 과정을 자동화하고, 핵심 지표를 요약하여 슬랙과 이메일로 자동 발송하는 시스템을 구축했습니다.</p>
+                    <!-- 핵심 성과 강조 -->
+                    <div class="card-result">
+                        <span class="result-label">성과</span>
+                        <span class="result-value">업무 시간 50% 단축</span>
+                    </div>
+                    <!-- 3. 외부 가상 링크 버튼 -->
+                    <a href="https://example.com/project-automation" target="_blank" class="card-btn">자세히 보기</a>
+                </div>
+
+                <!-- 카드 3: 데이터 분석 프로젝트 -->
+                <div class="project-card">
+                    <div class="card-tag">Data Analysis</div>
+                    <h3 class="card-title">[분석] KOSPI 시황 데이터 시각화 대시보드 제작</h3>
+                    <p class="card-desc">주요 금융 시장의 트렌드와 KOSPI 종목별 변동성을 실시간으로 추적하고, 마케팅 인사이트 도출을 위한 다차원 시각화 화면을 구현했습니다.</p>
+                    <!-- 핵심 성과 강조 -->
+                    <div class="card-result">
+                        <span class="result-label">성과</span>
+                        <span class="result-value">실시간 의사결정 대시보드 구축</span>
+                    </div>
+                    <!-- 3. 외부 가상 링크 버튼 -->
+                    <a href="https://example.com/project-analysis" target="_blank" class="card-btn">자세히 보기</a>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- 인터랙티브 효과 자바스크립트 -->
+    <script>
+        // 배경 효과: 마우스 무브먼트 트래킹
+        const bgBlob = document.getElementById('interactiveBg');
+        window.addEventListener('mousemove', (e) => {
+            bgBlob.style.left = `${e.clientX}px`;
+            bgBlob.style.top = `${e.clientY}px`;
+        });
+    </script>
+</body>
+</html>

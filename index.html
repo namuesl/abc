@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>김미래 포트폴리오 - 홈</title>
+    <!-- 외부 디자인 파일 style.css와 연결 -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- 3. 배경 효과: 마우스 움직임에 반응하는 원형 오브젝트 -->
+    <div class="interactive-bg" id="interactiveBg"></div>
+
+    <!-- 4. 네비게이션 바 -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">Mirae.AI</div>
+            <ul class="nav-links">
+                <!-- 현재 페이지를 나타내는 active 클래스 추가 -->
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="works.html">Works</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- 메인 콘텐츠 영역 -->
+    <main class="main-container">
+        <div class="content-wrapper">
+            <!-- 2. 메인 문구: 타이핑 애니메이션이 적용될 영역 -->
+            <div class="text-area">
+                <h1 class="typing-text" id="typingText"></h1>
+            </div>
+            
+            <!-- 5. 사진 배치: kim-mirae.png 사진 영역 -->
+            <div class="image-area">
+                <div class="profile-img-wrapper">
+                    <img src="kim-mirae.png" alt="AI 활용 마케터 김미래" class="profile-img">
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 인터랙티브 효과를 위한 자바스크립트 -->
+    <script>
+        // 1. 타이핑 애니메이션 효과
+        const textElement = document.getElementById('typingText');
+        const textContent = "데이터로 읽고, AI로 실행하는 하이브리드 인재, 김미래입니다.";
+        let index = 0;
+
+        function typeWriter() {
+            if (index < textContent.length) {
+                textElement.textContent += textContent.charAt(index);
+                index++;
+                setTimeout(typeWriter, 100); // 타이핑 속도 조절 (밀리초 단위)
+            }
+        }
+
+        // 페이지 로드가 완료되면 타이핑 시작
+        window.addEventListener('DOMContentLoaded', typeWriter);
+
+        // 2. 배경 효과: 마우스 움직임에 반응하는 원형 오브젝트 스크립트
+        const bgBlob = document.getElementById('interactiveBg');
+        
+        window.addEventListener('mousemove', (e) => {
+            // 마우스 커서 위치를 바탕으로 원형 오브젝트 중심 이동
+            // CSS에서 transition 효과와 함께 사용하면 더욱 부드럽게 움직입니다.
+            const mouseX = e.clientX;
+            const mouseY = e.clientY;
+            
+            bgBlob.style.left = `${mouseX}px`;
+            bgBlob.style.top = `${mouseY}px`;
+        });
+    </script>
+</body>
+</html>
